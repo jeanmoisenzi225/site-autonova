@@ -420,3 +420,17 @@ blockquote { margin: 0; padding-top: 14px; border-top: 1px solid #e3e8ee; font-s
   .action-bar a.primary { background: var(--orange); color: #1a1007; }
   body.menu-open .action-bar { display: none; }
 }
+
+/* Affichage : cartes de photos à rapport fixe sans hauteur minimale (évite un débordement à 320 px) ;
+   zones tactiles d'au moins 44 px pour les liens d'action et du pied de page. */
+.photo.ratio-43 { min-height: 0; }
+@media (pointer: coarse), (max-width: 1099px) {
+  .more { display: inline-flex; align-items: center; min-height: 44px; }
+  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (pointer: coarse), (max-width: 1099px) {
+  .side-nav a { padding: 13px 14px; min-height: 44px; box-sizing: border-box; }
+  .crumb a { display: inline-block; padding: 14px 4px; margin: -14px 0; }
+  dd a[data-link] { display: inline-block; padding: 12px 0; }
+  a[data-link="map"] { display: inline-block; padding: 12px 0; }
+}
