@@ -188,7 +188,10 @@
             if (success) { success.hidden = false; success.focus(); }
             return;
           }
-          if (r.status === 400 && r.body.details && r.body.details.fieldErrors) {
+          if (r.status === 503 && r.body.closed) {
+            // Fermeture nocturne des serveurs de l'appli : de 23 h à 5 h, heure d'Abidjan.
+            box.textContent = "Le formulaire est fermé chaque nuit de 23 h à 5 h (heure d'Abidjan). Réessayez à partir de 5 h, ou appelez-nous.";
+          } else if (r.status === 400 && r.body.details && r.body.details.fieldErrors) {
             box.textContent = "Vérifiez les champs signalés en rouge.";
             showFieldErrors(form, r.body.details.fieldErrors);
           } else {

@@ -20,6 +20,8 @@ Dépôt indépendant de l'appli (dépôt `Mon-Garage-Auto`) : le seul lien est l
 
 **Horaires et plan** (2026-11-05, BACKLOG 63 de l'appli) : les horaires d'ouverture sont réglés dans l'appli (Profil › Mon garage › « Horaires d'ouverture ») et repris partout sur le site (bandeau du haut, encart « Ouvert / Fermé », horaires de l'accueil, page Contact, pied de page). Le plan d'accès (accueil « Nous trouver » et page Contact) est l'image choisie dans l'appli (« Mon site internet » › Coordonnées › « Image du plan »), sinon un plan dessiné à la construction à partir de la position du garage : tuiles OpenStreetMap téléchargées dans `dist/assets/plan/` (aucun appel extérieur depuis le navigateur du visiteur), crédit « © les contributeurs d'OpenStreetMap » affiché.
 
+**Fermeture nocturne de l'appli** (décision du 2026-12-18) : les serveurs de l'appli sont éteints chaque nuit de 23 h à 5 h, heure d'Abidjan. Le site reste consultable ; son formulaire « Être recontacté » affiche alors « Le formulaire est fermé chaque nuit de 23 h à 5 h (heure d'Abidjan) » (réponse 503 de l'appli). Une construction lancée la nuit s'annule d'elle-même (le site en ligne reste inchangé) : la relancer après 5 h.
+
 **Contenus en ligne** : la construction écrit aussi `dist/contenus.json` (les textes réellement affichés), que l'appli lit pour son aperçu.
 
 La non-indexation par les moteurs de recherche reste tant qu'un texte entre crochets (« [Prénom Nom] ») reste à compléter (le bandeau « Site en préparation » a été retiré le 2026-10-29). Si l'appli est injoignable pendant la construction, celle-ci échoue et le site en ligne reste inchangé.

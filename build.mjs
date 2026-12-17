@@ -45,6 +45,7 @@ async function loadSite() {
     console.warn("Rien n'est encore publié depuis l'appli : contenus d'exemple utilisés.");
     return { ...example, source: "exemple" };
   }
+  if (res.status === 503) throw new Error("L'appli est fermée (chaque nuit de 23 h à 5 h, heure d'Abidjan) : construction annulée, le site en ligne reste inchangé. Relancez la construction après 5 h.");
   if (!res.ok) throw new Error(`Réponse inattendue de l'appli (${res.status}) : construction annulée.`);
   const published = await res.json();
   return { ...published, content: overlay(example.content, published.content), source: "appli" };
